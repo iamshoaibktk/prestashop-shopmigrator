@@ -11,6 +11,18 @@ if (!defined('_PS_VERSION_')) {
 
 if (file_exists(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
+} else {
+    // A copy taken from the Git repository has no vendor/ folder: load the module's classes here.
+    spl_autoload_register(function ($class) {
+        $prefix = 'Iamshoaibktk\\Shopmigrator\\';
+        if (strpos($class, $prefix) !== 0) {
+            return;
+        }
+        $file = __DIR__ . '/src/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+        if (is_file($file)) {
+            require_once $file;
+        }
+    });
 }
 
 use Iamshoaibktk\Shopmigrator\Client;
@@ -25,7 +37,7 @@ class Shopmigrator extends Module
     {
         $this->name = 'shopmigrator';
         $this->tab = 'migration_tools';
-        $this->version = '1.1.0';
+        $this->version = '1.1.1';
         $this->author = 'iamshoaibktk@gmail.com';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => _PS_VERSION_];

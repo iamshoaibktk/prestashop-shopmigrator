@@ -56,7 +56,7 @@ Benchmark on a local test machine, PrestaShop 1.7.8 to 9:
 After a migration, links in older URL formats (`/women/5-faded-short.html`, `/3_brand`, `/2__supplier`, `/old-path/3-clothes`) get a **301** to the same product, category, CMS page, brand or supplier on the new shop.
 
 ## Requirements
-- New shop: PrestaShop 9.0+, PHP 8.1+ (missing languages and currencies of the old shop are added automatically)
+- New shop: PrestaShop 9.0+ (tested on 9.2.2), PHP 8.1+ (missing languages and currencies of the old shop are added automatically)
 - Old shop: PrestaShop 1.6, 1.7, 8 or 9, PHP 5.6+, reachable from the new shop (a PrestaShop 9 old shop needs Shop Migrator Bridge 1.0.2 or later: PrestaShop 9 blocks PHP files in /modules, and 1.0.2 allows its api.php)
 
 ## Languages and docs
